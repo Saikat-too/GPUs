@@ -5,109 +5,80 @@
 ![CUDA](https://img.shields.io/badge/CUDA-11%2B-green.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-This repository contains implementations and notes related to **GPU programming**, focusing on both **CUDA** (for general-purpose GPU computing) and **PyTorch** (for deep learning on GPUs).
+My learning journey in **GPU programming**: writing CUDA kernels,understanding PyTorch internals, and math behind GPU performance.
+
+Everything here is something I wrote or noted down myself while learning. I try to keep it as simple as possible. 
+
+
+## What's inside
+
+| Folder | What it is | Status |
+|--------|------------|--------|
+| [`pmpp/`](pmpp) | Notes and CUDA code from the book *Programming Massively Parallel Processors* | Chapters 1-4 and 6 done |
+| [`leetGPU/`](leetGPU) | 20 CUDA kernels for common GPU problems | Ongoing |
+| [`pytorch/`](pytorch) | PyTorch basics, neural network parts, and architectures | Done for now |
+| [`perf-math/`](perf-math) | Math notes on GPU performance | More coming |
 
 ---
 
-## 📖 Table of Contents
-- [PMPP (Programming Massively Parallel Processors)](#pmpp-parallel-memory-programming-for-gpus)
-  - [Chapter 1: Introduction](#chapter-1-introduction)
-  - [Chapter 2: Heterogeneous Data Parallel Computing](#chapter-2-heterogeneous-data-parallel-computing)
-  - [Chapter 3: Multidimensional Grids and Data](#chapter-3-multidimensional-grids-and-data)
-- [PyTorch Implementations](#pytorch-implementations)
-  - [Basic Operations](#basic-operations)
-  - [Neural Network Components](#neural-network-components)
-  - [Architectures](#architectures)
-- [Requirements](#requirements)
-- [Setup](#setup)
-- [License](#license)
-- [Contributing](#contributing)
-- [Contact](#contact)
+## pmpp
+
+Notes and code following the book *Programming Massively Parallel Processors*.
+
+| Chapter | What I covered | Code |
+|---------|----------------|------|
+| [Ch 1](pmpp/ch1) | Introduction: CPU vs GPU (latency vs throughput) | n/a |
+| [Ch 2](pmpp/ch2) | Data parallelism, kernels, GPU memory, thread IDs | `vectorAdd.cu` |
+| [Ch 3](pmpp/ch3) | 2D grids and blocks, row-major layout | `MatrixMultiplicationKernel.cu` |
+| [Ch 4](pmpp/ch4) | GPU architecture, `__syncthreads()`, warps, divergence | `reverse.cu`, `warp_divergence.cu` |
+| [Ch 6](pmpp/ch6_Performance_Consideration) | Memory coalescing, shared memory, thread coarsening | n/a |
+
+## leetGPU
+
+Small CUDA kernels for common GPU problems.
+
+- **Math and arrays:** vector addition, matrix addition, matrix copy, matrix transpose, matrix multiplication, reverse array, interleave, 1D convolution, reduction
+- **Activation functions:** ReLU, Leaky ReLU, Sigmoid, SiLU, GELU, Softmax, value clipping
+- **Gated units:** Gaussian Error Gated Linear Unit, Swish Gated Linear Unit
+- **Images:** color inversion, RGB to grayscale
+- **Other:** Rainbow Table (hashing)
+
+## pytorch
+
+- **Basics** (`pytorch/basic`): tensor operations, broadcasting, indexing, autograd, in-place operations, memory layout
+- **Neural network parts** (`pytorch/neural_net`): activations, losses, weight initialization, linear layer, MLP, custom dataset, training loop
+- **Architectures** (`pytorch/architecture`): [Attention](pytorch/architecture/attention), [CNN](pytorch/architecture/cnn), [ResNet](pytorch/architecture/ResNet)
+
+## perf-math
+
+Notes on how fast GPU programs can run, using simple math.
+
+| # | Note | Source |
+|---|------|--------|
+| 01 | [Rooflines](perf-math/01-rooflines.md) | How to Scale Your Model, Part 1 |
 
 ---
 
-## 📘 PMPP (Programming Massively Parallel Processors)
+## Getting started
 
-### ✔ Chapter 1: Introduction
-- [x] Overview of CPU vs. GPU design philosophies (latency vs. throughput)
-- [x] Explanation of GPU specialization for parallel computations
-
-### ✔ Chapter 2: Heterogeneous Data Parallel Computing
-- [x] Concepts of data parallelism
-- [x] CUDA C program structure (Host-Device interaction)
-- [x] Kernel execution and Grid/Block/Thread hierarchy
-- [x] CUDA memory management (`cudaMalloc`, `cudaFree`, `cudaMemcpy`)
-- [x] Example: Vector addition in CUDA
-- [x] CUDA thread basics and global thread ID calculation
-
-### ✔ Chapter 3: Multidimensional Grids and Data
-- [x] Using `dim3` for 2D grids and blocks
-- [x] Linearizing 2D arrays (row-major layout)
-- [x] Example: Matrix multiplication in CUDA
-- [x] Calculating global thread indices in 2D
-
----
-
-## ⚡ PyTorch Implementations
-
-### ✔ Basic Operations
-- [x] `basic_operations.py` — Fundamental tensor operations (addition, multiplication, square root, mean)
-- [x] `broadcasting_examples.py` — PyTorch broadcasting rules & common pitfalls
-- [x] `gradient_computation.py` — Autograd, computational graphs, gradient retention
-- [x] `inplace_operation.py` — In-place vs. out-of-place operations & their effect on gradients
-- [x] `memory_layout.py` — Tensor memory layouts (contiguous vs. non-contiguous), `.view()` vs. `.reshape()`
-
-### ✔ Neural Network Components
-- [x] `activation_functions.py` — Implementations of ReLU, Sigmoid, Tanh, Leaky ReLU (from scratch & PyTorch versions)
-- [x] `customdataset.py` — Custom Dataset class for regression/classification with data augmentation
-- [x] `customlosses.py` — Common loss functions (MSE, Cross-Entropy, BCE) implemented from scratch + PyTorch comparison
-- [x] `initialize_weights.py` — Weight initialization strategies (Xavier, He, Custom)
-- [x] `linear_layer.py` — Linear layer implementation with `nn.Parameter`, initialization & forward pass
-- [x] `mlp.py` — Configurable Multi-Layer Perceptron (MLP) with dropout, batch norm, activations
-- [x] `train.py` — Flexible training loop with validation, metrics, early stopping, LR scheduling
-
-### ✔ Architectures
-- [x] `attention/attention.py` — Basic attention mechanism implementation
-- [x] `attention/README.md` — Explanation of Query, Key, Value, scoring, scaling, softmax, weighted aggregation
-- [x] `cnn/cnn.py` — CNN for image classification with multiple conv layers, pooling, BN, GAP
-- [x] `cnn/README.md` — Introduction to CNNs, architecture breakdown, receptive field, stride, padding, applications
-- [x] `ResNet/resnet.py` — Residual Block implementation with optional downsampling
-- [x] `ResNet/README.md` — Deep Residual Learning, vanishing gradient problem & ResNet shortcut solution
-
----
-
-## 📦 Requirements
-See [`pytorch/requirements.txt`](pytorch/requirements.txt) for required Python packages.
-
----
-
-## ⚙️ Setup
-Use the provided script to set up a virtual environment and install dependencies:
+**PyTorch**
 
 ```bash
 bash pytorch/setup_venv.sh
 source pytorch/venv/bin/activate
 ```
 
-## 📜 License
+Packages are listed in [`pytorch/requirements.txt`](pytorch/requirements.txt).
 
-This project is licensed under the **MIT License**.
+**CUDA**
 
-## 🤝 Contributing
+You need an NVIDIA GPU and the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads). Then compile and run any `.cu` file:
 
-Contributions are welcome!
-If you’d like to improve this project, please feel free to:
-- Open an **issue** to report bugs or suggest features.
-- Submit a **pull request** with improvements or new implementations.
+```bash
+nvcc pmpp/ch2/vectorAdd.cu -o vectorAdd
+./vectorAdd
+```
 
-Your contributions will help make this repository more useful for everyone. 🚀
+## License
 
----
-
-## 📬 Contact
-
-For any questions, feedback, or collaboration opportunities:
-- Open an **issue** in this repository.
-- Alternatively, reach out via GitHub Discussions (if enabled).
-
-I’d love to hear from you! 💡
+MIT. See [LICENSE](LICENSE).
